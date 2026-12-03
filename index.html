@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Ньютон — лаборатория движения
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <a class="brand" href="#">
+    N
+    <span>
+     ·
+    </span>
+    LAB
+    <small>
+     / ФИЗИКА В ДЕЙСТВИИ
+    </small>
+   </a>
+  </header>
+  <main>
+   <div class="note ar-notice" hidden="" id="arNotice" role="status">
+   </div>
+   <section class="intro">
+    <span class="eyebrow">
+     ИНТЕРАКТИВНАЯ ЛАБОРАТОРИЯ / 01
+    </span>
+    <h1>
+     Законы
+     <em>
+      Ньютона.
+     </em>
+    </h1>
+   </section>
+   <nav aria-label="Выбор закона" id="laws">
+    <button aria-pressed="true" data-law="1">
+     <small>
+      01 / ИНЕРЦИЯ
+     </small>
+     Первый закон
+    </button>
+    <button aria-pressed="false" data-law="2">
+     <small>
+      02 / ДИНАМИКА
+     </small>
+     Второй закон
+    </button>
+    <button aria-pressed="false" data-law="3">
+     <small>
+      03 / ВЗАИМОДЕЙСТВИЕ
+     </small>
+     Третий закон
+    </button>
+   </nav>
+   <div class="workspace">
+    <section class="experiment">
+     <div class="toolbar">
+      <div>
+       <span class="dot">
+       </span>
+       <span id="modeLabel">
+        Виртуальная лаборатория
+       </span>
+      </div>
+      <div class="switch">
+       <label class="quality-label" for="arQuality">Качество AR</label>
+       <select id="arQuality" aria-label="Качество AR">
+        <option value="0.45">Минимальное</option>
+        <option value="0.6" selected>Экономное</option>
+        <option value="0.85">Высокое</option>
+       </select>
+       <button aria-label="Запустить безмаркерную дополненную реальность" aria-pressed="false" id="ar">
+        Открыть AR
+       </button>
+      </div>
+     </div>
+     <div id="stage">
+      <canvas aria-label="Двумерная визуализация движения тел" id="preview">
+      </canvas>
+      <div class="stage-label" id="sceneLabel">
+       01 / ИНЕРЦИЯ
+      </div>
+      <div class="overlay">
+       <span id="status" role="status">
+        Готово к запуску
+       </span>
+       <div class="controls">
+        <button id="run">
+         ▶ Запустить
+        </button>
+        <button disabled="" id="pause">
+         Ⅱ Пауза
+        </button>
+        <button id="reset">
+         ↺ Сброс
+        </button>
+       </div>
+       <progress aria-label="Ход эксперимента" id="progress" max="3" value="0">
+       </progress>
+      </div>
+      <button class="exit-ar" hidden="" id="exitAR">
+       Выйти из AR
+      </button>
+     </div>
+     <div class="metrics">
+      <div>
+       <small>
+        ВРЕМЯ
+       </small>
+       <strong id="time">
+        0,00 с
+       </strong>
+      </div>
+      <div>
+       <small>
+        УСКОРЕНИЕ A
+       </small>
+       <strong id="acc">
+        0,00 м/с²
+       </strong>
+      </div>
+      <div>
+       <small>
+        СКОРОСТЬ A
+       </small>
+       <strong id="vel">
+        1,00 м/с
+       </strong>
+      </div>
+      <div>
+       <small>
+        ПЕРЕМЕЩЕНИЕ A
+       </small>
+       <strong id="dist">
+        0,00 м
+       </strong>
+      </div>
+     </div>
+     <div hidden="" id="extra">
+     </div>
+    </section>
+    <aside>
+     <span class="eyebrow">
+      ПАРАМЕТРЫ ОПЫТА
+     </span>
+     <h2>
+      Настройте модель
+     </h2>
+     <label>
+      Масса тела A
+      <output id="massOut">
+      </output>
+      <input id="mass" max="5" min="1" step="0.5" type="range" value="2"/>
+     </label>
+     <label id="forceRow">
+      Модуль силы
+      <output id="forceOut">
+      </output>
+      <input id="force" max="10" min="0" step="0.5" type="range" value="4"/>
+     </label>
+     <label hidden="" id="mass2Row">
+      Масса тела B
+      <output id="mass2Out">
+      </output>
+      <input id="mass2" max="5" min="1" step="0.5" type="range" value="2"/>
+     </label>
+     <div class="note" id="hint">
+     </div>
+     <p class="muted">
+      Изменение параметров начинает новый опыт. Длительность — 3 с. Масштаб изображения адаптивный.
+     </p>
+    </aside>
+   </div>
+   <section class="theory">
+    <article>
+     <span class="eyebrow">
+      ТЕОРИЯ /
+      <span id="theoryNum">
+       01
+      </span>
+     </span>
+     <h2 id="title">
+     </h2>
+     <p id="definition">
+     </p>
+     <div class="formula" id="formula">
+     </div>
+     <p id="explanation">
+     </p>
+     <div class="note" id="limits">
+     </div>
+    </article>
+   </section>
+  </main>
+  <footer>
+   N·LAB / Учебный проект · Механика · Законы Ньютона
+  </footer>
+  <script src="physics.js">
+  </script>
+  <script src="app.js">
+  </script>
+ </body>
+</html>
